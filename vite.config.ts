@@ -14,7 +14,8 @@ export default defineConfig({
 			// Electron が app:// で読み込む静的ファイルを build/ に出す。
 			// 画面内の遷移はすべて index.html に戻す（SPA）。
 			adapter: adapter({ fallback: 'index.html' }),
-			alias: { $shared: path.resolve('shared') },
+			// SvelteKit 3 で $lib が無くなったので、いままでどおり使えるように足す（運用保守 K346）
+			alias: { $lib: path.resolve('src/lib'), $shared: path.resolve('shared') },
 			// 画面の起動スクリプトはインラインなので、ハッシュ付きの CSP を SvelteKit に作らせる。
 			// app:// は画面自身、media:// は保存先フォルダーの収録ファイル（main.ts 参照）。
 			csp: {
